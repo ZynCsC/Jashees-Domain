@@ -1,0 +1,228 @@
+
+/* ===== GENERAL SETTINGS ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #38205e 0%,
+            #1b1030 45%,
+            #0c0716 100%
+        );
+
+    color: white;
+    font-family: Georgia, serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    text-align: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    position: relative;
+}
+
+/* ===== BACKGROUND GLOW ===== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    background: #9b5cff;
+    opacity: 0.12;
+
+    filter: blur(100px);
+    border-radius: 50%;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.welcome {
+    position: relative;
+    z-index: 1;
+
+    padding: 30px 20px 60px;
+    max-width: 850px;
+    width: 100%;
+
+    animation: appear 1.5s ease;
+}
+
+/* ===== SUBTITLE ===== */
+
+.subtitle {
+    color: #c5a4ff;
+
+    letter-spacing: 5px;
+    font-size: 11px;
+
+    text-transform: uppercase;
+}
+
+/* ===== MAIN HEADING ===== */
+
+h1 {
+    color: #eadcff;
+
+    font-size: clamp(30px, 6vw, 52px);
+
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+/* ===== DESCRIPTION ===== */
+
+.description {
+    color: #c4b6d8;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ===== BUTTON ===== */
+
+button {
+    margin-top: 30px;
+
+    padding: 15px 30px;
+
+    background: rgba(155, 92, 255, 0.2);
+
+    color: #f0e5ff;
+
+    border: 1px solid #a77aff;
+    border-radius: 30px;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #8b5cf6;
+
+    box-shadow:
+        0 0 15px #8b5cf6,
+        0 0 35px rgba(139, 92, 246, 0.4);
+
+    transform: translateY(-3px);
+}
+
+/* ===== SECRET MESSAGE ===== */
+
+.hidden {
+    display: none;
+}
+
+#secretMessage {
+    margin-top: 30px;
+
+    color: #e5d3ff;
+    line-height: 1.8;
+
+    animation: appear 1s ease;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== AQUARIUS CONSTELLATION ===== */
+
+.constellation-wrap {
+    width: 100%;
+    max-width: 850px;
+    margin: 15px auto 25px;
+    padding: 0;
+}
+
+.aquarius-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Connecting lines */
+
+.constellation-lines line {
+    stroke: #b993ff;
+    stroke-width: 2;
+    opacity: 0.75;
+}
+
+/* Stars */
+
+.aquarius-stars circle {
+    fill: #f3eaff;
+    stroke: #c49aff;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 9px #b77aff);
+}
+
+/* Star names */
+
+.aquarius-stars text {
+    fill: #d8c2ff;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+/* ===== MOBILE LAYOUT ===== */
+
+@media (max-width: 600px) {
+
+    .constellation-wrap {
+        width: 110%;
+        max-width: none;
+        margin: 10px auto 15px;
+        margin-left: -5%;
+    }
+
+    .aquarius-stars text {
+        font-size: 19px;
+    }
+
+    .welcome {
+        padding: 20px 15px 50px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}
